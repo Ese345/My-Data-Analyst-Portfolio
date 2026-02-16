@@ -6,8 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Download, User } from "lucide-react";
 
 const skills = [
-  "Python", "SQL", "R", "Excel", "Tableau", "Power BI",
-  "Pandas", "NumPy", "Matplotlib", "Scikit-learn", "Statistics", "ETL",
+  "Python", "SQL", "Excel", "Power BI",
+  "Pandas", "NumPy", "Matplotlib", "Statistics",
 ];
 
 const About = () => {
@@ -34,9 +34,14 @@ const About = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="flex justify-center"
           >
-            <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-2xl bg-accent flex items-center justify-center border border-border overflow-hidden">
-              <User className="h-24 w-24 text-primary/40" />
-              <div className="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent" />
+            <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-2xl border border-border overflow-hidden flex items-center justify-center mt-8">
+              <div className="absolute inset-0 rounded-2xl blur-xl opacity-70 about-profile-glow" />
+              <img
+                src="/profile-picture.jpg"
+                alt="Professional Profile"
+                className="relative w-56 h-56 md:w-72 md:h-72 rounded-2xl object-cover border-4 border-white/30 shadow-xl z-10 about-profile-bg"
+                style={{ objectPosition: 'top center' }}
+              />
             </div>
           </motion.div>
 
@@ -73,10 +78,16 @@ const About = () => {
               ))}
             </div>
 
-            <Button variant="outline" className="rounded-full group">
-              <Download className="mr-2 h-4 w-4 group-hover:-translate-y-0.5 transition-transform" />
-              Download Resume
-            </Button>
+            <a href="/Emerorota%20Eseoghene%20Gift%20Data%20Analyst%20CV%20pdf.pdf"
+              download
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Button variant="outline" className="rounded-full group">
+                <Download className="mr-2 h-4 w-4 group-hover:-translate-y-0.5 transition-transform" />
+                Download Resume
+              </Button>
+            </a>
           </motion.div>
         </div>
       </div>

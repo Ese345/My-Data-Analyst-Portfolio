@@ -11,9 +11,7 @@ const categories = [
     title: "Programming",
     tools: [
       { name: "Python", icon: Code2 },
-      { name: "R", icon: Terminal },
       { name: "SQL", icon: Database },
-      { name: "Git", icon: GitBranch },
     ],
   },
   {
@@ -21,26 +19,20 @@ const categories = [
     tools: [
       { name: "PostgreSQL", icon: Database },
       { name: "MySQL", icon: Table2 },
-      { name: "MongoDB", icon: Database },
-      { name: "BigQuery", icon: Database },
     ],
   },
   {
     title: "Visualization",
     tools: [
-      { name: "Tableau", icon: BarChart3 },
       { name: "Power BI", icon: PieChart },
-      { name: "Matplotlib", icon: TrendingUp },
       { name: "Excel", icon: FileSpreadsheet },
     ],
   },
   {
     title: "Statistical Tools",
     tools: [
-      { name: "Scikit-learn", icon: BrainCircuit },
       { name: "Pandas", icon: Table2 },
       { name: "NumPy", icon: Sigma },
-      { name: "SPSS", icon: Calculator },
     ],
   },
 ];

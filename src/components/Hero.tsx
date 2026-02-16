@@ -3,11 +3,11 @@ import { Button } from "@/components/ui/button";
 import { ArrowDown, ChevronRight } from "lucide-react";
 
 const FloatingDots = () => {
-  const dots = Array.from({ length: 20 }, (_, i) => ({
+  const dots = Array.from({ length: 24 }, (_, i) => ({
     id: i,
     x: Math.random() * 100,
     y: Math.random() * 100,
-    size: Math.random() * 4 + 2,
+    size: Math.random() * 8 + 6, // larger dots
     duration: Math.random() * 10 + 10,
     delay: Math.random() * 5,
   }));
@@ -17,7 +17,7 @@ const FloatingDots = () => {
       {dots.map((dot) => (
         <motion.div
           key={dot.id}
-          className="absolute rounded-full bg-primary/20"
+          className="absolute rounded-full bg-primary/50 shadow-lg"
           style={{
             left: `${dot.x}%`,
             top: `${dot.y}%`,
@@ -25,8 +25,8 @@ const FloatingDots = () => {
             height: dot.size,
           }}
           animate={{
-            y: [0, -30, 0],
-            opacity: [0.2, 0.6, 0.2],
+            y: [0, -40, 0],
+            opacity: [0.5, 0.9, 0.5],
           }}
           transition={{
             duration: dot.duration,
@@ -36,7 +36,7 @@ const FloatingDots = () => {
         />
       ))}
       {/* Subtle grid lines */}
-      <svg className="absolute inset-0 w-full h-full opacity-[0.03]">
+      <svg className="absolute inset-0 w-full h-full opacity-[0.06]">
         <defs>
           <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
             <path d="M 60 0 L 0 0 0 60" fill="none" stroke="currentColor" strokeWidth="1" />
@@ -54,10 +54,24 @@ const Hero = () => {
   };
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background mt-10 md:mt-16">
       <FloatingDots />
       <div className="container mx-auto px-6 relative z-10">
-        <div className="max-w-3xl mx-auto text-center">
+        <div className="max-w-3xl mx-auto text-center rounded-3xl p-8 md:p-12 hero-glass bg-clip-padding">
+          {/* Animated blue/grey/white border */}
+          <div aria-hidden="true" className="pointer-events-none absolute -inset-1 rounded-[inherit] z-[-1] opacity-50 blur-lg hero-animated-border" />
+          {/* Profile picture with animated blue/white glow */}
+          <div className="flex justify-center mb-6 mt-8">
+            <div className="relative">
+              <div className="absolute inset-0 rounded-full blur-xl opacity-80 hero-profile-glow" />
+              <img
+                src="/profile-picture.jpg"
+                alt="Professional Profile"
+                className="relative w-36 h-36 md:w-44 md:h-44 rounded-full object-cover border-4 border-white/30 shadow-xl z-10 hero-profile-bg"
+                style={{ objectPosition: 'top center' }}
+              />
+            </div>
+          </div>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -128,7 +142,7 @@ const Hero = () => {
           animate={{ y: [0, 8, 0] }}
           transition={{ duration: 2, repeat: Infinity }}
         >
-          <ArrowDown className="h-5 w-5 text-muted-foreground" />
+          <ArrowDown className="h-10 w-10 text-primary drop-shadow-lg animate-bounce" />
         </motion.div>
       </motion.div>
     </section>

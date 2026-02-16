@@ -22,9 +22,9 @@ const Contact = () => {
   };
 
   const socials = [
-    { icon: Linkedin, label: "LinkedIn", href: "#" },
-    { icon: Github, label: "GitHub", href: "#" },
-    { icon: Mail, label: "Email", href: "mailto:hello@example.com" },
+    { icon: Linkedin, label: "LinkedIn", href: "http://www.linkedin.com/in/eseemerorota" },
+    { icon: Github, label: "GitHub", href: "https://github.com/Ese345" },
+    { icon: Mail, label: "Email", href: "mailto:esegift345@gmail.com" },
   ];
 
   return (
